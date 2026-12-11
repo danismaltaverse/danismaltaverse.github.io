@@ -3,603 +3,267 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Danism Altaverse - IT ALL BEGINS WITH AN IMAGINATION</title>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-purple: #c74dbd;
-            --deep-purple: #6b2d87;
-            --dark-bg: #0a0514;
-            --darker-bg: #050208;
-            --text-light: #e8d5f0;
-            --accent-pink: #ff6ec7;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Space Mono', monospace;
-            background: var(--dark-bg);
-            color: var(--text-light);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        /* Animated background */
-        .background-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: linear-gradient(135deg, var(--darker-bg) 0%, var(--dark-bg) 50%, #1a0b2e 100%);
-        }
-
-        .background-animation::before {
-            content: '';
-            position: absolute;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(199, 77, 189, 0.15) 0%, transparent 70%);
-            border-radius: 50%;
-            top: -250px;
-            right: -250px;
-            animation: float 20s infinite ease-in-out;
-        }
-
-        .background-animation::after {
-            content: '';
-            position: absolute;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(107, 45, 135, 0.12) 0%, transparent 70%);
-            border-radius: 50%;
-            bottom: -200px;
-            left: -200px;
-            animation: float 15s infinite ease-in-out reverse;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(100px, 100px) scale(1.1); }
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 1.5rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            background: rgba(10, 5, 20, 0.8);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(199, 77, 189, 0.2);
-        }
-
-        .logo-nav {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .logo-nav img {
-            width: 50px;
-            height: 50px;
-            animation: rotate 20s linear infinite;
-        }
-
-        @keyframes rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .logo-text {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--primary-purple);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-light);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary-purple);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary-purple);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 2rem;
-            position: relative;
-            padding-top: 185px;
-        }
-
-        .hero-logo {
-            width: 250px;
-            height: 250px;
-            margin-bottom: 2rem;
-            animation: pulse 4s ease-in-out infinite;
-            filter: drop-shadow(0 0 30px rgba(199, 77, 189, 0.5));
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 30px rgba(199, 77, 189, 0.5)); }
-            50% { transform: scale(1.05); filter: drop-shadow(0 0 50px rgba(199, 77, 189, 0.8)); }
-        }
-
-        .hero h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2rem, 6vw, 4rem);
-            font-weight: 900;
-            color: var(--primary-purple);
-            text-transform: uppercase;
-            letter-spacing: 5px;
-            margin-bottom: 1rem;
-            animation: slideInDown 1s ease-out;
-        }
-
-        @keyframes slideInDown {
-            from { opacity: 0; transform: translateY(-50px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .hero-tagline {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(0.9rem, 2vw, 1.2rem);
-            color: var(--accent-pink);
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            margin-bottom: 2rem;
-            animation: slideInUp 1s ease-out 0.3s both;
-        }
-
-        @keyframes slideInUp {
-            from { opacity: 0; transform: translateY(50px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .hero-description {
-            max-width: 800px;
-            font-size: 1.1rem;
-            line-height: 1.8;
-            margin-bottom: 3rem;
-            animation: fadeIn 1s ease-out 0.6s both;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .cta-button {
-            display: inline-block;
-            padding: 1.2rem 3rem;
-            background: linear-gradient(135deg, var(--primary-purple), var(--deep-purple));
-            color: white;
-            text-decoration: none;
-            font-family: 'Orbitron', sans-serif;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            border-radius: 50px;
-            transition: all 0.4s ease;
-            box-shadow: 0 10px 30px rgba(199, 77, 189, 0.4);
-            animation: fadeIn 1s ease-out 0.9s both;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(199, 77, 189, 0.6);
-            background: linear-gradient(135deg, var(--accent-pink), var(--primary-purple));
-        }
-
-        /* Services Section */
-        .services {
-            padding: 6rem 5%;
-            position: relative;
-        }
-
-        .section-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2rem, 5vw, 3rem);
-            font-weight: 900;
-            color: var(--primary-purple);
-            text-align: center;
-            margin-bottom: 4rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .service-card {
-            background: rgba(199, 77, 189, 0.05);
-            border: 2px solid rgba(199, 77, 189, 0.2);
-            border-radius: 20px;
-            padding: 2.5rem;
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(199, 77, 189, 0.1) 0%, transparent 100%);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-
-        .service-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--primary-purple);
-            box-shadow: 0 20px 40px rgba(199, 77, 189, 0.3);
-        }
-
-        .service-card:hover::before {
-            opacity: 1;
-        }
-
-        .service-icon {
-            font-size: 3rem;
-            margin-bottom: 1.5rem;
-            display: block;
-        }
-
-        .service-card h3 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.5rem;
-            color: var(--primary-purple);
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .service-card p {
-            color: var(--text-light);
-            line-height: 1.8;
-        }
-
-        /* About Section */
-        .about {
-            padding: 6rem 5%;
-            background: rgba(199, 77, 189, 0.03);
-        }
-
-        .about-content {
-            max-width: 1000px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .about-content p {
-            font-size: 1.2rem;
-            line-height: 2;
-            margin-bottom: 2rem;
-        }
-
-        .mission-box {
-            background: linear-gradient(135deg, rgba(199, 77, 189, 0.1), rgba(107, 45, 135, 0.1));
-            border: 2px solid var(--primary-purple);
-            border-radius: 20px;
-            padding: 3rem;
-            margin-top: 3rem;
-        }
-
-        .mission-box h3 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.8rem;
-            color: var(--accent-pink);
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        /* Contact Section */
-        .contact {
-            padding: 6rem 5%;
-            text-align: center;
-        }
-
-        .contact-info {
-            max-width: 600px;
-            margin: 3rem auto;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .social-links a {
-            color: var(--primary-purple);
-            font-size: 2rem;
-            transition: all 0.3s ease;
-        }
-
-        .social-links a:hover {
-            color: var(--accent-pink);
-            transform: scale(1.2);
-        }
-
-        /* Footer */
-        footer {
-            padding: 3rem 5%;
-            text-align: center;
-            border-top: 1px solid rgba(199, 77, 189, 0.2);
-            background: var(--darker-bg);
-        }
-
-        footer p {
-            color: var(--text-light);
-            font-size: 0.9rem;
-        }
-
-        /* Mobile Menu */
-        .mobile-menu-btn {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            background: none;
-            border: none;
-            cursor: pointer;
-        }
-
-        .mobile-menu-btn span {
-            width: 25px;
-            height: 3px;
-            background: var(--primary-purple);
-            transition: all 0.3s ease;
-        }
-
-        @media (max-width: 768px) {
-            .nav-links {
-                position: fixed;
-                top: 80px;
-                right: -100%;
-                background: rgba(10, 5, 20, 0.95);
-                backdrop-filter: blur(10px);
-                flex-direction: column;
-                width: 100%;
-                padding: 2rem;
-                transition: right 0.4s ease;
-            }
-
-            .nav-links.active {
-                right: 0;
-            }
-
-            .mobile-menu-btn {
-                display: flex;
-            }
-
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <title>Danism Altaverse - It all begins with an imagination</title>
+    <meta name="description" content="Danism Altaverse builds software, web experiences, intranet platforms and AI integrations for businesses and individuals.">
+    <meta name="theme-color" content="#07030f">
+    <link rel="canonical" href="https://danismaltaverse.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Danism Altaverse">
+    <meta property="og:title" content="Danism Altaverse - It all begins with an imagination">
+    <meta property="og:description" content="Software development, web design, intranet solutions and AI integration for businesses and individuals.">
+    <meta property="og:url" content="https://danismaltaverse.github.io/">
+    <meta property="og:image" content="https://danismaltaverse.github.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Danism Altaverse - It all begins with an imagination">
+    <meta name="twitter:description" content="Software development, web design, intranet solutions and AI integration.">
+    <meta name="twitter:image" content="https://danismaltaverse.github.io/og-image.png">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Danism Altaverse",
+        "url": "https://danismaltaverse.github.io/",
+        "logo": "https://danismaltaverse.github.io/logo.png",
+        "email": "danismaltaverse@gmail.com",
+        "telephone": "+2348073956165",
+        "sameAs": ["https://instagram.com/danism.altaverse", "https://github.com/danismaltaverse"]
+    }
+    </script>
+    <script>
+        /* The boot sequence plays once per browser session, and never with reduced motion */
+        (function () {
+            try {
+                var r = document.documentElement;
+                if (!sessionStorage.getItem('daBoot') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    r.classList.add('booting');
+                    setTimeout(function () { r.classList.remove('booting'); }, 9000);
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="script.js" defer></script>
+    <link rel="icon" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="background-animation"></div>
+    <div class="bg-glow"></div>
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="bg-grid"></div>
+    <canvas id="trail" aria-hidden="true"></canvas>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
 
-    <nav>
-        <div class="logo-nav">
-            <img src="https://avatars.githubusercontent.com/u/258265337?v=4" alt="Danism Altaverse Logo">
-            <span class="logo-text">Danism Altaverse</span>
+    <div id="boot" aria-hidden="true">
+        <div class="boot-core">
+            <svg class="boot-ring" viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="52"/><circle class="bar" id="bootBar" cx="60" cy="60" r="52"/></svg>
+            <div class="logo-rig" aria-hidden="true" style="--ox:49.65%;--oy:50.30%">
+                            <div class="logo-aura"></div>
+                            <div class="logo-rotor">
+                                <img class="logo-petals" src="logo-petals.png" alt="" width="431" height="431">
+                                <svg class="logo-links" viewBox="0 0 431 431" aria-hidden="true"><line x1="213.7" y1="133.8" x2="213.8" y2="174.8" style="--i:0"/><line x1="285.6" y1="174.5" x2="250.1" y2="195.4" style="--i:1"/><line x1="286.1" y1="257.9" x2="250.5" y2="237.6" style="--i:2"/><line x1="214.5" y1="299.8" x2="214.2" y2="258.8" style="--i:3"/><line x1="142.2" y1="258.9" x2="177.8" y2="238.0" style="--i:4"/><line x1="141.8" y1="175.9" x2="177.4" y2="196.1" style="--i:5"/></svg>
+                                </div>
+                            <img class="logo-d" src="logo-d.png" alt="" width="431" height="431"><div class="logo-rotor logo-rotor-top" aria-hidden="true"><span class="node" style="--x:49.58%;--y:31.04%;--i:0"></span><span class="node" style="--x:66.26%;--y:40.49%;--i:1"></span><span class="node" style="--x:66.38%;--y:59.84%;--i:2"></span><span class="node" style="--x:49.77%;--y:69.56%;--i:3"></span><span class="node" style="--x:32.99%;--y:60.07%;--i:4"></span><span class="node" style="--x:32.90%;--y:40.81%;--i:5"></span></div>
+                        </div>
         </div>
+        <p class="boot-line" id="bootLine">Initialising altaverse</p>
+        <p class="boot-pct" id="bootPct">0%</p>
+    </div>
+
+    <a class="fab" id="fab" href="https://wa.me/2348073956165?text=Hello%20Danism%20Altaverse%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" data-cursor="WhatsApp" aria-label="Chat with us on WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M9.2 8.6c0 3.3 2.9 6.2 6.2 6.2l1-1.4-2-1-.9.7c-.9-.5-1.8-1.4-2.3-2.3l.7-.9-1-2z"/></svg>
+    </a>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+    <nav id="siteNav">
+        <a href="#home" class="logo-nav">
+            <span class="logo-rig" style="--ox:49.65%;--oy:50.30%" aria-hidden="true">
+                <span class="logo-rotor"><img class="logo-petals" src="logo-petals.png" alt="" width="431" height="431"></span>
+                <img class="logo-d" src="logo-d.png" alt="" width="431" height="431">
+                <span class="logo-rotor logo-rotor-top"><span class="node" style="--x:49.58%;--y:31.04%;--i:0"></span><span class="node" style="--x:66.26%;--y:40.49%;--i:1"></span><span class="node" style="--x:66.38%;--y:59.84%;--i:2"></span><span class="node" style="--x:49.77%;--y:69.56%;--i:3"></span><span class="node" style="--x:32.99%;--y:60.07%;--i:4"></span><span class="node" style="--x:32.90%;--y:40.81%;--i:5"></span></span>
+            </span>
+            <span class="logo-text">Danism Altaverse</span>
+        </a>
         <ul class="nav-links" id="navLinks">
-            <li><a href="#home">Home</a></li>
+            <li><a href="#home" class="active">Home</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
-        <button class="mobile-menu-btn" id="mobileMenuBtn">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+        <div class="nav-actions">
+            <button class="icon-btn" id="soundBtn" aria-pressed="false" aria-label="Turn sound on" title="Sound off" data-cursor="Sound">
+                <svg class="ico-on" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+                <svg class="ico-off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m16.5 9.5 5 5m0-5-5 5"/></svg>
+            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="progress" id="progress"></div>
     </nav>
 
-    <section class="hero" id="home">
-        <img src="https://avatars.githubusercontent.com/u/258265337?v=4" alt="Danism Altaverse" class="hero-logo">
-        <h1>Danism Altaverse</h1>
-        <p class="hero-tagline">IT ALL BEGINS WITH AN IMAGINATION</p>
-        <p class="hero-description">
-            Pioneering cutting-edge technological solutions that transform the digital landscape. 
-            Specializing in software development, web design, and intranet development to create 
-            immersive and interactive digital platforms that empower businesses and individuals 
-            to thrive in a connected world.
-        </p>
-        <a href="#contact" class="cta-button">Let's Build Together</a>
-    </section>
-
-    <section class="services" id="services">
-        <h2 class="section-title">Our Services</h2>
-        <div class="services-grid">
-            <div class="service-card">
-                <span class="service-icon">💻</span>
-                <h3>Software Development</h3>
-                <p>Building robust, scalable applications tailored to unique business needs. From concept to deployment, creating solutions that drive efficiency and innovation.</p>
-            </div>
-            <div class="service-card">
-                <span class="service-icon">🌐</span>
-                <h3>Web Design & Development</h3>
-                <p>Crafting beautiful, responsive digital experiences that captivate users. Interactive web applications that combine aesthetics with functionality.</p>
-            </div>
-            <div class="service-card">
-                <span class="service-icon">🔐</span>
-                <h3>Intranet Solutions</h3>
-                <p>Developing secure internal platforms for seamless collaboration and productivity. Custom intranet systems that enhance organizational communication.</p>
-            </div>
-            <div class="service-card">
-                <span class="service-icon">🤖</span>
-                <h3>AI Integration</h3>
-                <p>Implementing intelligent systems that drive efficiency and unlock new possibilities. Leveraging artificial intelligence to transform business operations.</p>
-            </div>
-            <div class="service-card">
-                <span class="service-icon">⚡</span>
-                <h3>Custom Solutions</h3>
-                <p>Tailored technological innovations designed specifically for your challenges. Scalable web applications with advanced integrations.</p>
-            </div>
-            <div class="service-card">
-                <span class="service-icon">🎯</span>
-                <h3>Digital Strategy</h3>
-                <p>Strategic consulting to help navigate the digital landscape. From planning to execution, guiding transformation journeys.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="about" id="about">
-        <h2 class="section-title">About Danism Altaverse</h2>
-        <div class="about-content">
-            <p>
-                Danism Altaverse is committed to pioneering cutting-edge technological solutions 
-                that transform the digital landscape. The core focus lies in Information and 
-                Communication Technology (ICT), with specialization in software development, 
-                web design, and intranet development.
-            </p>
-            <p>
-                Through innovation, Danism Altaverse creates immersive and interactive digital 
-                platforms that empower businesses and individuals to thrive in a connected world. 
-                With a strong emphasis on building scalable web applications and custom software 
-                solutions, the company integrates advanced technologies such as artificial 
-                intelligence to deliver unparalleled user experiences.
-            </p>
-            <div class="mission-box">
-                <h3>Our Mission</h3>
-                <p>
-                    To empower businesses and individuals through innovative technology solutions 
-                    that bridge the gap between imagination and reality in the digital world.
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-copy">
+                <h1 id="heroTitle" aria-label="Danism Altaverse">
+                    <span aria-hidden="true" data-text="Danism">Danism</span>
+                    <span aria-hidden="true" data-text="Altaverse">Altaverse</span>
+                </h1>
+                <p class="hero-tagline fade-up d2">It all begins with an imagination</p>
+                <p class="hero-description fade-up d3">
+                    Pioneering cutting-edge technological solutions that transform the digital landscape.
+                    Specializing in software development, web design, and intranet development to create
+                    immersive and interactive digital platforms that empower businesses and individuals
+                    to thrive in a connected world.
                 </p>
+                <div class="cta-row fade-up d4">
+                    <a href="#contact" class="btn btn-primary magnetic" data-hover data-cursor="Let's go">Let's build together</a>
+                    <a href="#services" class="btn btn-ghost magnetic" data-hover data-cursor="Browse">See our services</a>
+                </div>
             </div>
-        </div>
-    </section>
 
-    <section class="contact" id="contact">
-        <h2 class="section-title">Let's Connect</h2>
-        <div class="contact-info">
-            <p>
-                Danism Altaverse is always open to collaborations, especially with individuals 
-                or teams excited about web innovations and creating impactful digital experiences. 
-                Let's connect and bring exciting ideas to life!
-            </p>
-            <div class="social-links">
-                <a href="https://instagram.com/danism.altaverse" target="_blank" title="Instagram">📷</a>
-                <a href="https://github.com/danisms" target="_blank" title="GitHub">💻</a>
+            <div class="stage fade-up d1" id="stage">
+                <div class="orb" id="orb">
+                    <div class="ring r2"></div>
+                    <div class="ring r1"></div>
+                    <div class="ring r3"></div>
+                    <div class="orb-core">
+                        <div class="logo-rig" role="img" aria-label="Danism Altaverse" style="--ox:49.65%;--oy:50.30%">
+                            <div class="logo-aura"></div>
+                            <div class="logo-rotor">
+                                <img class="logo-petals" src="logo-petals.png" alt="" width="431" height="431">
+                                <svg class="logo-links" viewBox="0 0 431 431" aria-hidden="true"><line x1="213.7" y1="133.8" x2="213.8" y2="174.8" style="--i:0"/><line x1="285.6" y1="174.5" x2="250.1" y2="195.4" style="--i:1"/><line x1="286.1" y1="257.9" x2="250.5" y2="237.6" style="--i:2"/><line x1="214.5" y1="299.8" x2="214.2" y2="258.8" style="--i:3"/><line x1="142.2" y1="258.9" x2="177.8" y2="238.0" style="--i:4"/><line x1="141.8" y1="175.9" x2="177.4" y2="196.1" style="--i:5"/></svg>
+                                </div>
+                            <img class="logo-d" src="logo-d.png" alt="" width="431" height="431"><div class="logo-rotor logo-rotor-top" aria-hidden="true"><span class="node" style="--x:49.58%;--y:31.04%;--i:0"></span><span class="node" style="--x:66.26%;--y:40.49%;--i:1"></span><span class="node" style="--x:66.38%;--y:59.84%;--i:2"></span><span class="node" style="--x:49.77%;--y:69.56%;--i:3"></span><span class="node" style="--x:32.99%;--y:60.07%;--i:4"></span><span class="node" style="--x:32.90%;--y:40.81%;--i:5"></span></div>
+                        </div>
+                    </div>
+                </div>
+                <canvas id="glcanvas" aria-hidden="true"></canvas>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <section class="section" id="services">
+            <h2 class="section-title reveal">Our Services</h2>
+            <div class="services-grid">
+                <article class="card wide reveal" data-hover>
+                    <div class="card-icon"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></div>
+                    <h3>Software Development</h3>
+                    <p>Building robust, scalable applications tailored to unique business needs. From concept to deployment, creating solutions that drive efficiency and innovation.</p>
+                </article>
+                <article class="card reveal" data-hover>
+                    <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+                    <h3>Web Design &amp; Development</h3>
+                    <p>Crafting beautiful, responsive digital experiences that captivate users. Interactive web applications that combine aesthetics with functionality.</p>
+                </article>
+                <article class="card reveal" data-hover>
+                    <div class="card-icon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+                    <h3>Intranet Solutions</h3>
+                    <p>Developing secure internal platforms for seamless collaboration and productivity. Custom intranet systems that enhance organizational communication.</p>
+                </article>
+                <article class="card wide reveal" data-hover>
+                    <div class="card-icon"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></div>
+                    <h3>AI Integration</h3>
+                    <p>Implementing intelligent systems that drive efficiency and unlock new possibilities. Leveraging artificial intelligence to transform business operations.</p>
+                </article>
+                <article class="card wide reveal" data-hover>
+                    <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M13 3 5 13h6l-1 8 8-10h-6z"/></svg></div>
+                    <h3>Custom Solutions</h3>
+                    <p>Tailored technological innovations designed specifically for your challenges. Scalable web applications with advanced integrations.</p>
+                </article>
+                <article class="card reveal" data-hover>
+                    <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+                    <h3>Digital Strategy</h3>
+                    <p>Strategic consulting to help navigate the digital landscape. From planning to execution, guiding transformation journeys.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="about">
+            <h2 class="section-title reveal">About Danism Altaverse</h2>
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <p>
+                        Danism Altaverse is committed to pioneering cutting-edge technological solutions
+                        that transform the digital landscape. The core focus lies in Information and
+                        Communication Technology (ICT), with specialization in software development,
+                        web design, and intranet development.
+                    </p>
+                    <p>
+                        Through innovation, Danism Altaverse creates immersive and interactive digital
+                        platforms that empower businesses and individuals to thrive in a connected world.
+                        With a strong emphasis on building scalable web applications and custom software
+                        solutions, the company integrates advanced technologies such as artificial
+                        intelligence to deliver unparalleled user experiences.
+                    </p>
+                </div>
+                <div class="mission-box reveal" data-hover>
+                    <h3>Our Mission</h3>
+                    <p>
+                        To empower businesses and individuals through innovative technology solutions
+                        that bridge the gap between imagination and reality in the digital world.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="contact">
+            <div class="contact-panel reveal">
+                <h2 class="section-title" style="justify-content:center;margin-bottom:1.6rem;">Let's Connect</h2>
+                <p>
+                    Danism Altaverse is always open to collaborations, especially with individuals
+                    or teams excited about web innovations and creating impactful digital experiences.
+                    Let's connect and bring exciting ideas to life!
+                </p>
+                <div class="channels">
+                    <div class="channel">
+                        <div class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></div>
+                        <div class="channel-text">
+                            <span class="channel-label">Email</span>
+                            <a class="channel-value" href="mailto:danismaltaverse@gmail.com">danismaltaverse@gmail.com</a>
+                        </div>
+                        <div class="channel-actions">
+                            <a class="btn btn-primary magnetic" data-cursor="Email" href="mailto:danismaltaverse@gmail.com?subject=Project%20enquiry%20-%20Danism%20Altaverse&amp;body=Hello%20Danism%20Altaverse%2C%0A%0AI%27d%20like%20to%20discuss%20a%20project.%0A">Send an email</a>
+                            <button class="copy-btn" type="button" data-copy="danismaltaverse@gmail.com" data-copy-label="Email address" data-cursor="Copy" aria-label="Copy email address"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg></button>
+                        </div>
+                    </div>
+                    <div class="channel">
+                        <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M9.2 8.6c0 3.3 2.9 6.2 6.2 6.2l1-1.4-2-1-.9.7c-.9-.5-1.8-1.4-2.3-2.3l.7-.9-1-2z"/></svg></div>
+                        <div class="channel-text">
+                            <span class="channel-label">WhatsApp</span>
+                            <a class="channel-value" href="https://wa.me/2348073956165" target="_blank" rel="noopener">+234 807 395 6165</a>
+                        </div>
+                        <div class="channel-actions">
+                            <a class="btn btn-primary magnetic" data-cursor="Chat" href="https://wa.me/2348073956165?text=Hello%20Danism%20Altaverse%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp</a>
+                            <button class="copy-btn" type="button" data-copy="+2348073956165" data-copy-label="Phone number" data-cursor="Copy" aria-label="Copy phone number"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="https://instagram.com/danism.altaverse" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-hover data-cursor="Follow">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>
+                        Instagram
+                    </a>
+                    <a href="https://github.com/danismaltaverse" target="_blank" rel="noopener" class="btn btn-ghost magnetic" data-hover data-cursor="Code">
+                        <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer>
         <p>&copy; 2026 Danism Altaverse. All rights reserved.</p>
         <p>Building the future, one line of code at a time.</p>
+        <p class="footer-links"><a href="mailto:danismaltaverse@gmail.com">danismaltaverse@gmail.com</a><a href="https://wa.me/2348073956165" target="_blank" rel="noopener">+234 807 395 6165</a></p>
     </footer>
 
-    <script>
-        // Mobile menu toggle
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const navLinks = document.getElementById('navLinks');
-
-        mobileMenuBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
-
-        // Close mobile menu when clicking a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-            });
-        });
-
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Add scroll animation
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.service-card').forEach(card => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(30px)';
-            card.style.transition = 'all 0.6s ease';
-            observer.observe(card);
-        });
-    </script>
 </body>
 </html>
