@@ -555,6 +555,16 @@
             stage.classList.add('gl-on');
         } catch (err) { /* WebGL unavailable: keep the CSS rings */ }
     }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGL);
-    else initGL();
+    /* three.js is served from this site and fetched after the page has finished loading, so it can
+       never hold up the page or the loading screen. The CSS rings stay as the fallback. */
+    function loadThree() {
+        if (window.THREE) { initGL(); return; }
+        const s = document.createElement('script');
+        s.src = 'three.min.js';   /* three.js r128, hosted with the site */
+        s.async = true;
+        s.onload = initGL;
+        document.head.appendChild(s);
+    }
+    if (document.readyState === 'complete') loadThree();
+    else addEventListener('load', loadThree);
 })();
